@@ -22,7 +22,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.StringUtils;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import java.util.List;
 
 /**
@@ -50,7 +50,7 @@ public class ServiceVersion {
      * <p>This call will never fail, although if the version cannot be resolved, "unknown" will be
      * returned.
      */
-    @Nonnull
+    @NonNull
     public String resolve() {
         if (resolvedServiceVersion == null) {
             for (VersionResolver resolver : resolvers) {

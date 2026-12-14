@@ -17,7 +17,7 @@
  */
 package cn.sliew.carp.framework.feign.endpoint;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -30,47 +30,47 @@ public class DefaultServiceEndpoint implements ServiceEndpoint {
     /**
      * Name of the service
      */
-    @Nonnull
+    @NonNull
     private final String name;
 
     /**
      * Base API url
      */
-    @Nonnull
+    @NonNull
     private final String baseUrl;
 
     /**
      * Misc. config necessary for the service client.
      */
-    @Nonnull
+    @NonNull
     private final Map<String, String> config;
 
-    public DefaultServiceEndpoint(@Nonnull String name, @Nonnull String baseUrl) {
+    public DefaultServiceEndpoint(@NonNull String name, @NonNull String baseUrl) {
         this(name, baseUrl, new HashMap<>());
     }
 
     public DefaultServiceEndpoint(
-            @Nonnull String name,
-            @Nonnull String baseUrl,
-            @Nonnull Map<String, String> config) {
+            @NonNull String name,
+            @NonNull String baseUrl,
+            @NonNull Map<String, String> config) {
         this.name = Objects.requireNonNull(name);
         this.baseUrl = Objects.requireNonNull(baseUrl);
         this.config = Objects.requireNonNull(config);
     }
 
     @Override
-    @Nonnull
+    @NonNull
     public String getName() {
         return name;
     }
 
     @Override
-    @Nonnull
+    @NonNull
     public String getBaseUrl() {
         return baseUrl;
     }
 
-    @Nonnull
+    @NonNull
     @Override
     public Map<String, String> getConfig() {
         return config;

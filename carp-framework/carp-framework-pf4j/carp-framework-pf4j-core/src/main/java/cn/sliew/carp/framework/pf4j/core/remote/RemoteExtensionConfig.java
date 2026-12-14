@@ -21,8 +21,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -45,20 +45,20 @@ public class RemoteExtensionConfig {
      * The remote extension type. The remote extension is configured in the service that implements
      * this extension type.
      */
-    @Nonnull
+    @NonNull
     private String type;
 
     /**
      * Identifier of the remote extension. Used for tracing.
      */
-    @Nonnull
+    @NonNull
     private String id;
 
     /**
      * Outbound transport configuration for the remote extension point; the protocol to address it
      * with and the necessary configuration.
      */
-    @Nonnull
+    @NonNull
     private RemoteExtensionTransportConfig transport = new RemoteExtensionTransportConfig();
 
     /**
@@ -72,7 +72,7 @@ public class RemoteExtensionConfig {
     @AllArgsConstructor
     public static class RemoteExtensionTransportConfig {
 
-        @Nonnull
+        @NonNull
         private Http http = new Http();
 
         @Data
@@ -83,36 +83,36 @@ public class RemoteExtensionConfig {
             /**
              * URL for remote extension invocation.
              */
-            @Nonnull
+            @NonNull
             private String url;
 
             /**
              * Any query parameters necessary to invoke the extension.
              */
-            @Nonnull
+            @NonNull
             private Map<String, String> queryParams = new HashMap<>();
 
             /**
              * A placeholder for misc. configuration for the underlying HTTP client.
              */
-            @Nonnull
+            @NonNull
             private Map<String, String> config = new HashMap<>();
 
             /**
              * Headers for the various invocation types.
              */
-            @Nonnull
+            @NonNull
             private Headers headers = new Headers();
 
             @Data
             @NoArgsConstructor
             @AllArgsConstructor
             public static class Headers {
-                @Nonnull
+                @NonNull
                 private Map<String, String> invokeHeaders = new HashMap<>();
-                @Nonnull
+                @NonNull
                 private Map<String, String> writeHeaders = new HashMap<>();
-                @Nonnull
+                @NonNull
                 private Map<String, String> readHeaders = new HashMap<>();
             }
         }
