@@ -23,7 +23,7 @@
     <parent>
         <groupId>cn.sliew</groupId>
         <artifactId>carp-framework-pf4j</artifactId>
-        <version>${revision}</version>
+        <version>90</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
     <artifactId>carp-framework-pf4j-spring</artifactId>

@@ -21,7 +21,7 @@ import cn.sliew.carp.framework.common.model.PageResult;
 import cn.sliew.carp.framework.log.web.repository.entity.CarpSystemLogAction;
 import cn.sliew.carp.framework.log.web.service.dto.CarpSystemLogActionDTO;
 import cn.sliew.carp.framework.log.web.service.param.CarpSystemLogActionPageParam;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 
 import java.util.Collection;
 

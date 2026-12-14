@@ -22,7 +22,7 @@ import cn.sliew.carp.framework.dag.repository.entity.DagConfig;
 import cn.sliew.carp.framework.dag.service.dto.DagConfigDTO;
 import cn.sliew.carp.framework.dag.service.param.DagConfigSimpleGetParam;
 import cn.sliew.carp.framework.dag.service.param.DagConfigSimplePageParam;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 
 import java.util.Collection;
 

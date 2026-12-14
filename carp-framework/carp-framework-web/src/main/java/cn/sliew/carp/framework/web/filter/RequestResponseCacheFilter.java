@@ -47,7 +47,7 @@ public class RequestResponseCacheFilter extends OncePerRequestFilter implements 
             return;
         }
         if (!(request instanceof ContentCachingRequestWrapper)) {
-            request = new ContentCachingRequestWrapper(request);
+            request = new ContentCachingRequestWrapper(request, 0);
         }
         if (!(response instanceof ContentCachingResponseWrapper)) {
             response = new ContentCachingResponseWrapper(response);

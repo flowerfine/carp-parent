@@ -23,7 +23,7 @@
     <parent>
         <groupId>cn.sliew</groupId>
         <artifactId>carp-dependencies</artifactId>
-        <version>${revision}</version>
+        <version>90</version>
         <relativePath>../carp-dependencies/pom.xml</relativePath>
     </parent>
     <artifactId>carp-framework</artifactId>

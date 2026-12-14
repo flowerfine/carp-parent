@@ -29,16 +29,19 @@ import feign.micrometer.MicrometerCapability;
 import feign.okhttp.OkHttpClient;
 import io.micrometer.core.instrument.MeterRegistry;
 import okhttp3.Interceptor;
-import org.springframework.beans.factory.ObjectFactory;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
-import org.springframework.boot.autoconfigure.http.HttpMessageConverters;
+import org.springframework.boot.http.converter.autoconfigure.ClientHttpMessageConvertersCustomizer;
+import org.springframework.cloud.openfeign.support.FeignHttpMessageConverters;
+import org.springframework.cloud.openfeign.support.HttpMessageConverterCustomizer;
 import org.springframework.cloud.openfeign.support.ResponseEntityDecoder;
 import org.springframework.cloud.openfeign.support.SpringDecoder;
 import org.springframework.cloud.openfeign.support.SpringEncoder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.MediaType;
-import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
+import org.springframework.http.converter.HttpMessageConverter;
+import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter;
 import org.springframework.util.CollectionUtils;
 
 import java.util.Arrays;
@@ -47,8 +50,7 @@ import java.util.List;
 
 public class FeignAutoConfiguration {
 
-    @Autowired
-    private MappingJackson2HttpMessageConverter jacksonConverter;
+    private static final List<MediaType> ADDITIONAL_MEDIA_TYPES = Arrays.asList(MediaType.TEXT_HTML, MediaType.TEXT_PLAIN);
 
     @Bean
     public FeignServiceClientFactory feignServiceClientFactory(
@@ -91,24 +93,35 @@ public class FeignAutoConfiguration {
     }
 
     @Bean
-    public Encoder encoder() {
-        addAdditionalMediaType();
-        HttpMessageConverters httpMessageConverters = new HttpMessageConverters(jacksonConverter);
-        ObjectFactory<HttpMessageConverters> objectFactory = () -> httpMessageConverters;
-        return new SpringEncoder(objectFactory);
+    public FeignHttpMessageConverters feignHttpMessageConverters(
+            ObjectProvider<ClientHttpMessageConvertersCustomizer> customizers,
+            ObjectProvider<HttpMessageConverterCustomizer> cloudCustomizers) {
+        return new FeignHttpMessageConverters(customizers, cloudCustomizers);
     }
 
     @Bean
-    public Decoder decoder() {
-        addAdditionalMediaType();
-        HttpMessageConverters httpMessageConverters = new HttpMessageConverters(jacksonConverter);
-        ObjectFactory<HttpMessageConverters> objectFactory = () -> httpMessageConverters;
-        return new ResponseEntityDecoder(new SpringDecoder(objectFactory));
+    public HttpMessageConverterCustomizer jacksonMediaTypeCustomizer() {
+        return this::addAdditionalMediaType;
     }
 
-    private void addAdditionalMediaType() {
-        List<MediaType> supportedMediaTypes = new LinkedList<>(jacksonConverter.getSupportedMediaTypes());
-        supportedMediaTypes.addAll(Arrays.asList(MediaType.TEXT_HTML, MediaType.TEXT_PLAIN));
-        jacksonConverter.setSupportedMediaTypes(supportedMediaTypes);
+    @Bean
+    public Encoder encoder(ObjectProvider<FeignHttpMessageConverters> feignHttpMessageConverters) {
+        return new SpringEncoder(feignHttpMessageConverters);
+    }
+
+    @Bean
+    public Decoder decoder(ObjectProvider<FeignHttpMessageConverters> feignHttpMessageConverters) {
+        return new ResponseEntityDecoder(new SpringDecoder(feignHttpMessageConverters));
+    }
+
+    private void addAdditionalMediaType(List<HttpMessageConverter<?>> converters) {
+        converters.stream()
+                .filter(JacksonJsonHttpMessageConverter.class::isInstance)
+                .map(JacksonJsonHttpMessageConverter.class::cast)
+                .forEach(converter -> {
+                    List<MediaType> supportedMediaTypes = new LinkedList<>(converter.getSupportedMediaTypes());
+                    supportedMediaTypes.addAll(ADDITIONAL_MEDIA_TYPES);
+                    converter.setSupportedMediaTypes(supportedMediaTypes);
+                });
     }
 }

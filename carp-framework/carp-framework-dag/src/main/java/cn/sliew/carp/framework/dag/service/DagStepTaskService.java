@@ -19,7 +19,7 @@ package cn.sliew.carp.framework.dag.service;
 
 import cn.sliew.carp.framework.dag.repository.entity.DagStepTask;
 import cn.sliew.carp.framework.dag.service.dto.DagStepTaskDTO;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 
 import java.util.List;
 

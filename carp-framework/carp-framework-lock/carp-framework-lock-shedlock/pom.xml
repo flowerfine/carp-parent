@@ -23,7 +23,7 @@
     <parent>
         <groupId>cn.sliew</groupId>
         <artifactId>carp-framework-lock</artifactId>
-        <version>${revision}</version>
+        <version>90</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
     <artifactId>carp-framework-lock-shedlock</artifactId>
@@ -35,6 +35,10 @@
             <artifactId>carp-framework-spring</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
         <dependency>
             <groupId>net.javacrumbs.shedlock</groupId>
             <artifactId>shedlock-spring</artifactId>
