@@ -20,7 +20,7 @@ package cn.sliew.carp.framework.spring.dynamicconfig;
 import org.springframework.context.EnvironmentAware;
 import org.springframework.core.env.Environment;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
 import static java.lang.String.format;
 
@@ -38,7 +38,7 @@ public class SpringDynamicConfigService implements DynamicConfigService, Environ
 
     @Override
     public <T> T getConfig(
-            @Nonnull Class<T> configType, @Nonnull String configName, @Nonnull T defaultValue) {
+            @NonNull Class<T> configType, @NonNull String configName, @NonNull T defaultValue) {
         if (environment == null) {
             return defaultValue;
         }
@@ -46,7 +46,7 @@ public class SpringDynamicConfigService implements DynamicConfigService, Environ
     }
 
     @Override
-    public boolean isEnabled(@Nonnull String flagName, boolean defaultValue) {
+    public boolean isEnabled(@NonNull String flagName, boolean defaultValue) {
         if (environment == null) {
             return defaultValue;
         }

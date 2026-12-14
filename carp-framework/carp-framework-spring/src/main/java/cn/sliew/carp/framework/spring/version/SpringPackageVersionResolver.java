@@ -20,8 +20,8 @@ package cn.sliew.carp.framework.spring.version;
 import cn.hutool.extra.spring.SpringUtil;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import java.util.Map;
 
 /**
@@ -34,7 +34,7 @@ public class SpringPackageVersionResolver implements VersionResolver {
 
     @Nullable
     @Override
-    public String resolve(@Nonnull String serviceName) {
+    public String resolve(@NonNull String serviceName) {
         Map<String, Object> annotatedBeans =
                 SpringUtil.getApplicationContext().getBeansWithAnnotation(SpringBootApplication.class);
         return annotatedBeans.isEmpty()
